@@ -1,0 +1,37 @@
+git init
+git add .
+git commit -m "Projeto API com OpenAPI"
+git branch -M main
+git remote add origin https://github.com/seu-usuario/seu-repositorio.git
+git push -u origin main
+/docs
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Documentação da API</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css" />
+</head>
+<body>
+  <div id="swagger-ui"></div>
+
+  <script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+  <script>
+    SwaggerUIBundle({
+      url: "https://seu-usuario.github.io/seu-repositorio/openapi.yaml",
+      dom_id: '#swagger-ui'
+    });
+  </script>
+</body>
+</html>
+openapi: 3.0.0
+info:
+  title: API de Usuários
+  version: 1.0.0
+
+paths:
+  /usuarios:
+    get:
+      summary: Lista usuários
+      responses:
+        '200':
+          description: Sucesso
